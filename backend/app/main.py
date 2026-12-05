@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.dispatch_feature import router as feature_router
 from app.intake import router as intake_router
+from app.timev2.api import router as timev2_router
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
@@ -40,5 +41,8 @@ def overview() -> dict[str, object]:
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
 app.include_router(intake_router)
+# /api/v2 含两级固定路径（如 /api/v2/batches），必须先于通用动态路由
+# （/api/{module}/{entry_id}）注册，否则会被当作 module=v2、entry_id=batches 拦截。
+app.include_router(timev2_router)
 for module in ROUTERS:
     app.include_router(module.router)

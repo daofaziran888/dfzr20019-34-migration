@@ -39,6 +39,11 @@ class SensorInput(Intake):
         alias='备注说明',
         default=None,
     )
+    field_9: str | None = Field(
+        alias='时区',
+        default=None,
+        description='设备/网关所属 IANA 时区，如 Asia/Shanghai；旧版无时区采集时刻按此时区还原',
+    )
 
 
 class BridgeSegInput(Intake):
